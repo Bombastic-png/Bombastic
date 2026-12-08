@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bombastic</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="splash">
+  <div class="poster"><img src="img/splash.jpg" alt=""></div>
+  <h1 id="spName"></h1>
+  <p id="spTag"></p>
+  <div class="rev"><i></i></div>
+  <div class="chips">
+    <a class="chip" data-ext data-social="tiktok" href="#"><b>TikTok</b><span></span></a>
+    <a class="chip" data-ext data-social="whatsapp" href="#"><b>WhatsApp</b><span></span></a>
+  </div>
+</div>
+
+<div class="app">
+  <header class="top">
+    <img src="img/logo.png" alt="">
+    <span class="name" id="brandName"></span>
+    <button class="icon" id="aboutBtn" aria-label="About">i</button>
+  </header>
+
+  <button class="ret hidden" id="retBtn"><span class="live"></span><span class="n">Open now: <span id="retName"></span></span><b>Return</b></button>
+
+  <div class="search"><input id="q" type="search" placeholder="Search your websites" aria-label="Search your websites"></div>
+  <nav id="list" aria-label="Websites"></nav>
+
+  <footer class="foot">
+    <div class="row">
+      <button class="btn primary" id="bAdd">Add website</button>
+      <button class="btn" id="bImport">Import list</button>
+    </div>
+    <a class="chip wide" data-ext data-social="tiktok" href="#"><b>TikTok</b><span></span></a>
+    <a class="chip wide" data-ext data-social="whatsapp" href="#"><b>WhatsApp</b><span></span></a>
+  </footer>
+</div>
+
+<dialog id="siteDlg">
+  <form id="siteForm" novalidate>
+    <h2 id="siteTitle">Add website</h2>
+    <label>Website name<input id="fName" autocomplete="off" placeholder="For example: Google Maps"></label>
+    <label>Web address<input id="fUrl" type="url" autocapitalize="none" autocomplete="off" placeholder="maps.google.com"></label>
+    <label>Category<select id="fCat"></select></label>
+    <label id="fNewWrap" class="hidden">New category name<input id="fNew" autocomplete="off" placeholder="For example: Car tools"></label>
+    <div class="err" id="siteErr" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save website</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="impDlg">
+  <form id="impForm" novalidate>
+    <h2>Import a list of websites</h2>
+    <label>One website per line, written as: Name | address | Category
+      <textarea id="impText" spellcheck="false" autocapitalize="none" placeholder="Google Maps | maps.google.com | Travel&#10;Wikipedia | wikipedia.org | Learning&#10;example.com"></textarea>
+    </label>
+    <div class="hint">A line with only an address works too. Without a category, the site goes into General.</div>
+    <div class="err" id="impMsg" role="alert"></div>
+    <div class="actions">
+      <button type="button" class="btn" data-close>Close</button>
+      <button type="submit" class="btn primary">Import</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="cfmDlg">
+  <h2>Remove website?</h2>
+  <p id="cfmText"></p>
+  <div class="actions">
+    <button type="button" class="btn" data-close>Cancel</button>
+    <button type="button" class="btn primary" id="cfmYes">Remove</button>
+  </div>
+</dialog>
+
+<dialog id="aboutDlg">
+  <div class="about">
+    <img src="img/logo.png" alt="" width="120" height="120">
+    <h2 id="abName"></h2>
+    <p id="abTag"></p>
+    <div class="chips col">
+      <a class="chip wide" data-ext data-social="tiktok" href="#"><b>TikTok</b><span></span></a>
+      <a class="chip wide" data-ext data-social="whatsapp" href="#"><b>WhatsApp</b><span></span></a>
+    </div>
+    <div class="actions"><button class="btn" data-close>Close</button></div>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
